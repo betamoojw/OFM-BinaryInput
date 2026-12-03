@@ -2,12 +2,18 @@
 <?xml-model href="../../Organization/knxprod-support/knx_project_20/knx-editor.xsd" type="application/xml" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <KNX xmlns:op="http://github.com/OpenKNX/OpenKNXproducer" xmlns="http://knx.org/xml/project/20" CreatedBy="KNX MT" ToolVersion="5.1.255.16695">
 
+  <op:config name="%BI_NumChannelsDefault%" value="%N%" />
+
   <ManufacturerData>
     <Manufacturer>
       <ApplicationPrograms>
         <ApplicationProgram>
           <Static>
             <ParameterTypes>
+              <ParameterType Id="%AID%_PT-BINumChannels" Name="BINumChannels">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="%N%" />
+              </ParameterType>
+
               <ParameterType Id="%AID%_PT-BIChannelActive" Name="BIChannelActive">
                 <TypeRestriction Base="Value" SizeInBit="1">
                   <Enumeration Text="Deaktiviert" Value="0" Id="%ENID%" />
@@ -40,8 +46,10 @@
               </ParameterType>
             </ParameterTypes>
             <Parameters>
+              <Parameter Id="%AID%_P-%TT%00001" Name="VisibleChannels" ParameterType="%AID%_PT-BINumChannels" Text="Verfügbare Kanäle" Value="%BI_NumChannelsDefault%" SuffixText=" von %N%" Access="None" />
             </Parameters>
             <ParameterRefs>
+              <ParameterRef Id="%AID%_P-%TT%00001_R-%TT%0000101" RefId="%AID%_P-%TT%00001" />
             </ParameterRefs>
             <ComObjectTable>
             </ComObjectTable>
@@ -54,6 +62,8 @@
                 <!-- Version -->
                 <ParameterSeparator Id="%AID%_PS-nnn" Text="Binäreingänge" UIHint="Headline" />
                 <ParameterSeparator Id="%AID%_PS-nnn" Text="Version: %ModuleVersion%" />
+
+                 <ParameterRefRef RefId="%AID%_P-%TT%00001_R-%TT%0000101" HelpContext="BASE-Verfuegbare-Kanaele" IndentLevel="1" />
               </ParameterBlock>
 
               <ParameterBlock Id="%AID%_PB-nnn" Name="Kanalauswahl" Text="Kanalauswahl" Icon="format-list-bulleted-type" HelpContext="BASE-ChannelSelect">

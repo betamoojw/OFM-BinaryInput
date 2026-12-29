@@ -46,7 +46,7 @@
               </ParameterType>
             </ParameterTypes>
             <Parameters>
-              <Parameter Id="%AID%_P-%TT%00001" Name="VisibleChannels" ParameterType="%AID%_PT-BINumChannels" Text="Verfügbare Kanäle" Value="%BI_NumChannelsDefault%" SuffixText=" von %N%" Access="None" />
+              <Parameter Id="%AID%_P-%TT%00001" Name="VisibleChannels" ParameterType="%AID%_PT-BINumChannels" Text="Verfügbare Kanäle" Value="%BI_NumChannelsDefault%" SuffixText=" von %N%" Access="None" op:hardwareDefault="true" />
             </Parameters>
             <ParameterRefs>
               <ParameterRef Id="%AID%_P-%TT%00001_R-%TT%0000101" RefId="%AID%_P-%TT%00001" />
@@ -57,7 +57,7 @@
             </ComObjectRefs>
           </Static>
           <Dynamic>
-            <Channel Id="%AID%_CH-%PREFIX%" Number="%PREFIX%" Name="Main" Text="Binäreingänge" HelpContext="BI-Dokumentation" Icon="arrow-right-circle-outline">
+            <Channel Id="%AID%_CH-%PREFIX%" Number="%PREFIX%" Name="Main" Text="Binäreingänge" HelpContext="BI-Dokumentation" Icon="arrow-right-circle-outline" op:hardwareDefault="true">
               <ParameterBlock Id="%AID%_PB-nnn" Name="Basic" Text="Allgemein" Icon="cog-outline" HelpContext="BI-Dokumentation">
                 <!-- Version -->
                 <ParameterSeparator Id="%AID%_PS-nnn" Text="Binäreingänge" UIHint="Headline" />
